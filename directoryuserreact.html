@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Modern User Directory</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e3f2fd, #fce4ec);
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    margin: 20px 0;
+    color: #333;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 260px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    padding: 10px 15px;
+    margin-left: 10px;
+    border: none;
+    background: #673ab7;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4527a0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #673ab7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App() {
+    const [users] = React.useState([
+        { name: "Arun Kumar", email: "arun@gmail.com", phone: "9876543211", company: "InnovaTech" },
+        { name: "Karthik Raj", email: "karthik@gmail.com", phone: "9123456781", company: "FutureSoft" },
+        { name: "Nalasivam", email: "nalasivam@gmail.com", phone: "9988776656", company: "Bright Solutions" },
+        { name: "Sathish Kumar", email: "sathish@gmail.com", phone: "9090909091", company: "TechWave" },
+        { name: "Sudhagar", email: "sudhagar@gmail.com", phone: "9111222334", company: "CloudNet" },
+        { name: "Divya Priya", email: "divya@gmail.com", phone: "9000011112", company: "NextEra Systems" }
+    ]);
+
+    const [search, setSearch] = React.useState("");
+    const [filteredUsers, setFilteredUsers] = React.useState(users);
+
+    // Search Function
+    React.useEffect(() => {
+        const result = users.filter(user =>
+            user.name.toLowerCase().includes(search.toLowerCase())
+        );
+        setFilteredUsers(result);
+    }, [search, users]);
+
+    // Sort A-Z
+    const sortAZ = () => {
+        const sorted = [...filteredUsers].sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+        setFilteredUsers(sorted);
+    };
+
+    // Sort Z-A
+    const sortZA = () => {
+        const sorted = [...filteredUsers].sort((a, b) =>
+            b.name.localeCompare(a.name)
+        );
+        setFilteredUsers(sorted);
+    };
+
+    return (
+        <div className="container">
+            <h1>👤 User Directory</h1>
+
+            <div className="controls">
+                <input
+                    type="text"
+                    placeholder="Search user..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
+                <button onClick={sortAZ}>A → Z</button>
+                <button onClick={sortZA}>Z → A</button>
+            </div>
+
+            <div className="grid">
+                {filteredUsers.length > 0 ? (
+                    filteredUsers.map((user, index) => (
+                        <div className="card" key={index}>
+                            <h3>{user.name}</h3>
+                            <p><strong>Email:</strong> {user.email}</p>
+                            <p><strong>Phone:</strong> {user.phone}</p>
+                            <p><strong>Company:</strong> {user.company}</p>
+                        </div>
+                    ))
+                ) : (
+                    <p>No users found</p>
+                )}
+            </div>
+        </div>
+    );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>
